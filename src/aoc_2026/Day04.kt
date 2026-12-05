@@ -1,6 +1,7 @@
 package aoc_2026
 
 import readInput
+import kotlin.time.measureTime
 
 fun main() {
     fun getTotalReqInstructions(barcodes: List<String>): Int {
@@ -46,10 +47,14 @@ fun main() {
     }
 
     val input = readInput("2026_Day04")
-    val totalReqInstructions = getTotalReqInstructions(input)
-    println("Total request instructions: $totalReqInstructions")
+    measureTime {
+        val totalReqInstructions = getTotalReqInstructions(input)
+        println("Total request instructions: $totalReqInstructions")
+    }.let { println(it) }
 
     val correctedInput = input.joinToString("")
-    val correctTotalReqInstructions = getTotalReqInstructions(listOf(correctedInput))
-    println("Corrected total request instructions: $correctTotalReqInstructions")
+    measureTime {
+        val correctTotalReqInstructions = getTotalReqInstructions(listOf(correctedInput))
+        println("Corrected total request instructions: $correctTotalReqInstructions")
+    }.let { println(it) }
 }

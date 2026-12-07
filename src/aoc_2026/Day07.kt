@@ -67,26 +67,17 @@ private fun buildValidInstructions(
     val validInstructions = mutableListOf<Instruction>()
 
     fun getValidInstructions(target: String) {
-        val findTarget = instructions.find { it.target == target && it !in validInstructions }
-            ?: instructions.find {
-                when (it) {
-                    is Instruction.MiddleDistance -> it.point1 == target || it.point2 == target
-                    is Instruction.RelativeDistance -> it.relative == target
-                    else -> false
-                } && it !in validInstructions
-            }
+        val findTarget = instructions.find { it.target == target }
         findTarget?.let { validInstructions.add(it) }
 
         when (findTarget) {
             is Instruction.Position, null -> return
             is Instruction.MiddleDistance -> {
-                getValidInstructions(findTarget.target)
                 getValidInstructions(findTarget.point1)
                 getValidInstructions(findTarget.point2)
             }
 
             is Instruction.RelativeDistance -> {
-                getValidInstructions(findTarget.target)
                 getValidInstructions(findTarget.relative)
             }
         }
@@ -97,7 +88,10 @@ private fun buildValidInstructions(
     return validInstructions
 }
 
-private fun getCoordinatesOfTarget(validInstructions: List<Instruction>, target: String): String {
+private fun getCoordinatesOfTarget(
+    validInstructions: List<Instruction>,
+    target: String
+): String {
     val reducedInstructions = mutableListOf<Instruction.Position>()
 
     validInstructions.reversed().forEach { instruction ->

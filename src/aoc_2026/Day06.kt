@@ -3,14 +3,14 @@ package aoc_2026
 import readInput
 import kotlin.time.measureTime
 
-fun convertInput(input: List<String>): Map<Int, List<Int>> {
+private fun convertInput(input: List<String>): Map<Int, List<Int>> {
     return input.associate { string ->
         val (key, value) = string.split("-")
         key.toInt() to value.split(",").map { it.toInt() }
     }
 }
 
-fun rotate90(matrix: Array<IntArray>): Array<IntArray> {
+private fun rotate90(matrix: Array<IntArray>): Array<IntArray> {
     val n = matrix.size
     return Array(n) { r ->
         IntArray(n) { c ->
@@ -19,7 +19,7 @@ fun rotate90(matrix: Array<IntArray>): Array<IntArray> {
     }
 }
 
-fun flipHorizontal(matrix: Array<IntArray>): Array<IntArray> {
+private fun flipHorizontal(matrix: Array<IntArray>): Array<IntArray> {
     val n = matrix.size
     return Array(n) { r ->
         IntArray(n) { c ->
@@ -28,7 +28,7 @@ fun flipHorizontal(matrix: Array<IntArray>): Array<IntArray> {
     }
 }
 
-fun allOrientations(matrix: Array<IntArray>): List<Array<IntArray>> {
+private fun allOrientations(matrix: Array<IntArray>): List<Array<IntArray>> {
     val orientations = mutableListOf<Array<IntArray>>()
     var current = matrix
 
@@ -46,9 +46,9 @@ fun allOrientations(matrix: Array<IntArray>): List<Array<IntArray>> {
     return orientations
 }
 
-data class Coord(val x: Int, val y: Int)
-
 fun main() {
+    data class Coord(val x: Int, val y: Int)
+
     var matrix = emptyArray<IntArray>()
 
     fun getMiddleLightID(lights: Map<Int, List<Int>>): Int {

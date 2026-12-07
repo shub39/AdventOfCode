@@ -2,7 +2,7 @@ package aoc_2026
 
 import kotlin.time.measureTime
 
-sealed interface Button {
+private sealed interface Button {
     data class Append(val value: Int) : Button
     data class Multiply(val value: Int) : Button
     data class Divide(val value: Int) : Button
@@ -11,7 +11,7 @@ sealed interface Button {
     data object Backspace : Button
 }
 
-fun String.toButton(): Button {
+private fun String.toButton(): Button {
     return when {
         contains("*") -> Button.Multiply(get(2).digitToInt())
         contains("/") -> Button.Divide(get(2).digitToInt())
@@ -22,11 +22,11 @@ fun String.toButton(): Button {
     }
 }
 
-fun Button.isValidStarter(): Boolean {
+private fun Button.isValidStarter(): Boolean {
     return this is Button.Append || (this is Button.Replace && this.oldValue == '0')
 }
 
-fun Int.operate(button: Button): Int {
+private fun Int.operate(button: Button): Int {
     return when (button) {
         is Button.Multiply -> this * button.value
         is Button.Divide -> this / button.value

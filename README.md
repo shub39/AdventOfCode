@@ -2,6 +2,15 @@
 
 My solutions for Advent of code starting 2026
 
-## Unresolved
-- `2026 Day 07 Part 2` : I used AI implementation of Gaussian elimination to get the final answer. I need to implement 
-it on my own.
+## 2026
+
+| Question | Part 1 | Part 2 |
+|:-:|:-:|:-:|
+|1|✅|✅|
+|2|✅|✅|
+|3|✅|✅|
+|4|✅|✅|
+|5|✅|✅|
+|6|✅|✅|
+|7|✅||
+|8|✅||

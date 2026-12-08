@@ -2,7 +2,7 @@ package aoc_2026
 
 import readInput
 
-fun main() {
+private fun main() {
     fun findProductOfMostCommon3(lines: List<String>): Int {
         val numberInput = lines.map { it.toInt() }
         return numberInput

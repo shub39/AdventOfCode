@@ -3,7 +3,7 @@ package aoc_2026
 import readInput
 import kotlin.time.measureTime
 
-fun main() {
+private fun main() {
     fun getTotalReqInstructions(barcodes: List<String>): Int {
         var instructions = 0
 

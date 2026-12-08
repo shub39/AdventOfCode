@@ -3,7 +3,7 @@ package aoc_2026
 import readInput
 import kotlin.math.abs
 
-fun main() {
+private fun main() {
     // (Straight, Diagonal)
     fun getSquares(forest: List<String>): Pair<Int, Int> {
         // find trees

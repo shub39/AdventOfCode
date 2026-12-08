@@ -127,7 +127,7 @@ private fun getCoordinatesOfTarget(
 
 // Gauss elimination helpers ==============================================================
 
-data class LinearEquation(
+private data class LinearEquation(
     val coeffs: Map<String, Double>,
     val rhs: Double
 )
@@ -299,7 +299,7 @@ private fun solveAxisWithGaussianElimination(
 
 // ===========================================================================================
 
-fun main() {
+private fun main() {
     data class Coord(val x: Int, val y: Int)
 
     fun getCoordinatesOfShovel(instructions: List<Instruction>): String {

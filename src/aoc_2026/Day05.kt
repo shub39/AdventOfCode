@@ -42,7 +42,7 @@ private fun Int.operate(button: Button): Int {
     }
 }
 
-fun main() {
+private fun main() {
     fun sumOfNumbersReachableWithAtMost3Buttons(input: List<String>): Int {
         val buttons = input.map { it.toButton() }.sortedBy { !it.isValidStarter() }
         val validStarters = buttons.filter { it.isValidStarter() }

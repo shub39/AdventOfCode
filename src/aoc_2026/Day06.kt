@@ -46,7 +46,7 @@ private fun allOrientations(matrix: Array<IntArray>): List<Array<IntArray>> {
     return orientations
 }
 
-fun main() {
+private fun main() {
     data class Coord(val x: Int, val y: Int)
 
     var matrix = emptyArray<IntArray>()

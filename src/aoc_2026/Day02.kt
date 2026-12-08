@@ -2,7 +2,7 @@ package aoc_2026
 
 import readInput
 
-fun main() {
+private fun main() {
     val pathUnit = "roygbvroygbv"
     val priority = "rvbgyo"
 

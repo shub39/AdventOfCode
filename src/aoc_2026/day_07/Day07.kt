@@ -1,6 +1,7 @@
-package aoc_2026
+package aoc_2026.day_07
 
 import readInput
+import kotlin.collections.iterator
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.time.measureTime

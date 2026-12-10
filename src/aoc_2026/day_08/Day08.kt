@@ -1,4 +1,4 @@
-package aoc_2026
+package aoc_2026.day_08
 
 import kotlin.math.sqrt
 import kotlin.ranges.until

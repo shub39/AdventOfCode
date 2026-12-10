@@ -1,4 +1,4 @@
-package aoc_2026
+package aoc_2026.day_05
 
 import kotlin.time.measureTime
 

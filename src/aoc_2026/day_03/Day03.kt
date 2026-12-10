@@ -1,4 +1,4 @@
-package aoc_2026
+package aoc_2026.day_03
 
 import readInput
 import kotlin.math.abs

@@ -25,7 +25,7 @@ fun String.md5() = BigInteger(1, MessageDigest.getInstance("MD5").digest(toByteA
 fun Any?.println() = println(this)
 
 fun runAndMeasure(title: String = "Main", block: () -> Unit) {
-    println("============ $title ============")
+    println("\n============ $title ============")
     measureTime {
         block()
     }.let { println("Time Taken: $it") }

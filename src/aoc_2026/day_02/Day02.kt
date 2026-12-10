@@ -1,6 +1,7 @@
-package aoc_2026
+package aoc_2026.day_02
 
 import readInput
+import kotlin.text.iterator
 
 private fun main() {
     val pathUnit = "roygbvroygbv"

@@ -16,4 +16,4 @@ My solutions for Advent of code starting 2026
 |8|✅||
 |9|✅||
 |10|✅||
-|11|✅||
+|11|✅|✅|

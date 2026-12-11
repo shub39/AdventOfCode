@@ -1,5 +1,6 @@
 package aoc_2026.day_11
 
+import readInput
 import runAndMeasure
 
 private sealed interface Condition {
@@ -66,34 +67,90 @@ private fun part1(input: List<Instruction>, target: Long): Long {
     return ans
 }
 
+private data class LongRange(val start: Long, val end: Long)
 
-// return location ids from item no
-private fun part2(input: List<Instruction>, target: Long): List<Long> {
-    var currentNumbers = setOf(target)
+private fun List<LongRange>.mergeRanges(): List<LongRange> {
+    if (isEmpty()) return emptyList()
 
-    input.reversed().forEach { instruction ->
+    val sorted = sortedBy { it.start }
+    return buildList {
+        add(sorted.first())
+        for (range in sorted.drop(1)) {
+            val (start, end) = last()
+            if (range.start <= end + 1) {
+                this[lastIndex] = LongRange(start, maxOf(end, range.end))
+            } else {
+                add(range)
+            }
+        }
+    }
+}
+
+private fun LongRange.intersect(other: LongRange): LongRange? {
+    val s = maxOf(start, other.start)
+    val e = minOf(end, other.end)
+    return if (s <= e) LongRange(s, e) else null
+}
+
+private fun Instruction.reverseOperate(operand: LongRange): List<LongRange> {
+    val possibles = mutableListOf<LongRange>()
+
+    val [trueDomain, falseDomain] = when (val cond = condition) {
+        is Condition.SmallerThan -> {
+            LongRange(Long.MIN_VALUE, cond.i - 1) to LongRange(cond.i, Long.MAX_VALUE)
+        }
+        is Condition.LargerThan -> {
+            LongRange(cond.i + 1, Long.MAX_VALUE) to LongRange(Long.MIN_VALUE, cond.i)
+        }
+        null -> {
+            LongRange(Long.MIN_VALUE, Long.MAX_VALUE) to null
+        }
     }
 
-    return currentNumbers.toList()
+    val inverted = when (this) {
+        is Instruction.Add -> LongRange(operand.start - i, operand.end - i)
+        is Instruction.Sub -> LongRange(i - operand.end, i - operand.start)
+    }
+    inverted.intersect(trueDomain)?.let { possibles.add(it) }
+
+    if (falseDomain != null) {
+        operand.intersect(falseDomain)?.let { possibles.add(it) }
+    }
+
+    return possibles.mergeRanges()
+}
+
+// return location ids from item no
+private fun part2(input: List<Instruction>, target: Long): Long {
+    var currentNumbers = listOf(LongRange(target, target))
+
+    input.reversed().forEach { instruction ->
+        currentNumbers = currentNumbers
+            .map { instruction.reverseOperate(it) }
+            .flatMap { it.toList() }
+            .mergeRanges()
+    }
+
+    return currentNumbers.sumOf { (val start, val end) -> end - start + 1 }
 }
 
 private fun main() {
     val input =
-//        readInput("2026_Day11")
-        """
-            acc = acc + 48 if acc < 460
-            acc = 1538 - acc
-            acc = 2109 - acc if acc > 1055
-            acc = acc + 513
-            acc = acc + -8 if acc > 1554
-            acc = 3937 - acc
-            acc = 4773 - acc if acc > 2385
-            acc = acc + 1 if acc > 2380
-            acc = 4765 - acc if acc < 2382
-            acc = acc + -1 if acc < 2384
-            acc = 4769 - acc if acc < 2385
-            acc = acc + -359                
-        """.trimIndent().lines()
+        readInput("2026_Day11")
+//        """
+//            acc = acc + 48 if acc < 460
+//            acc = 1538 - acc
+//            acc = 2109 - acc if acc > 1055
+//            acc = acc + 513
+//            acc = acc + -8 if acc > 1554
+//            acc = 3937 - acc
+//            acc = 4773 - acc if acc > 2385
+//            acc = acc + 1 if acc > 2380
+//            acc = 4765 - acc if acc < 2382
+//            acc = acc + -1 if acc < 2384
+//            acc = 4769 - acc if acc < 2385
+//            acc = acc + -359
+//        """.trimIndent().lines()
 
     runAndMeasure("Part 1") {
         val convertedInput = convertInput(input)
@@ -106,6 +163,6 @@ private fun main() {
         val convertedInput = convertInput(input)
         val ans = part2(convertedInput, 2026L)
 
-        println(ans.size)
+        println(ans)
     }
 }
